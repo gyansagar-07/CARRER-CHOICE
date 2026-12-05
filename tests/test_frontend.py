@@ -151,6 +151,16 @@ def test_new_workspace_advanced_tools_and_mobile_navigation(browser_page):
     assert page.locator("#portfolioPreview").get_by_text("Sensor node").is_visible()
 
     page.locator(".mobilebar [data-view='settings']").click()
+    page.locator('[data-setting="profile"]').click()
+    page.locator("#pEmail").fill("candidate@example.com")
+    page.locator("#pPhone").fill("+91 90000 00000")
+    page.locator("#pSummary").fill("I build verified academic software projects.")
+    page.locator("#emailAlerts").check()
+    page.locator("#saveProfile").click()
+    saved = page.evaluate("JSON.parse(localStorage.getItem('careerchoice.v3.local'))")
+    assert saved["profile"]["email"] == "candidate@example.com"
+    assert saved["emailAlerts"] is True
+
     page.locator('[data-setting="safety"]').click()
     page.wait_for_timeout(100)
     assert page.locator('[data-setting].active').get_attribute("data-setting") == "safety"
