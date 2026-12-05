@@ -72,20 +72,23 @@ def test_legacy_workspace_can_add_and_persist_a_tracked_role(browser_page):
     assert not page_errors, f"Browser JavaScript errors: {page_errors}"
 
 
-def test_every_new_workspace_destination_opens(browser_page):
+def test_simplified_navigation_has_one_destination_per_task(browser_page):
     page, page_errors = browser_page
     page.goto(f"{BASE_URL}/careerchoice.html")
-    destinations = [
-        "overview", "finder", "approval", "resume", "settings",
-        "explore", "test", "openings", "simulator", "plans", "tracker", "coach",
-    ]
-    for destination in destinations:
-        control = page.locator(f'[data-view="{destination}"]').first
-        if destination in {"explore", "test", "openings", "simulator", "plans", "tracker", "coach"}:
-            if not page.locator(".advanced-tools").evaluate("(node) => node.open"):
-                page.locator(".advanced-tools summary").click()
-        control.click()
-        assert page.locator(f"#v-{destination}").is_visible(), f"{destination} view did not open"
+    assert page.locator("#v-overview").is_visible(), "Home should be the initial page"
+    assert page.locator("[data-mode]").count() == 0, "Redundant Explore/Workspace switch should be removed"
+    page.locator('.side [data-view="finder"]').click()
+    assert page.locator("#v-finder").is_visible()
+    assert not page.locator("#v-overview").is_visible(), "Discover should not reopen the homepage"
+    page.locator('.side [data-view="approval"]').click()
+    assert page.locator("#v-approval").is_visible()
+    page.locator(".advanced-tools summary").click()
+    page.locator('.advanced-tools [data-view="resume"]').click()
+    assert page.locator("#v-resume").is_visible()
+    page.locator('.advanced-tools [data-view="portfolio"]').click()
+    assert page.locator("#v-portfolio").is_visible()
+    page.locator('.side [data-view="settings"]').click()
+    assert page.locator("#v-settings").is_visible()
     assert not page_errors, f"Browser JavaScript errors: {page_errors}"
 
 
@@ -120,14 +123,20 @@ def test_new_workspace_search_and_approval_version_safety(browser_page):
     assert not page_errors, f"Browser JavaScript errors: {page_errors}"
 
 
-def test_unmatched_resume_search_does_not_show_unrelated_roles(browser_page):
+def test_resume_builder_finds_keyword_gaps_without_claiming_ai(browser_page):
     page, page_errors = browser_page
     page.goto(f"{BASE_URL}/careerchoice.html")
-    page.locator('#exploreTabs [data-panel="test"]').click()
-    page.locator("#targetRole").fill("Quantum Astronaut")
-    page.locator("#sampleSearch").click()
-    assert page.locator("#sampleResults").get_by_text("No sample roles match those filters.").is_visible()
-    assert page.locator("#finderSource").is_disabled()
+    page.locator(".advanced-tools summary").click()
+    page.locator('.advanced-tools [data-view="resume"]').click()
+    page.locator("#masterResume").fill("JavaScript React SQL student project")
+    page.locator("#resumeTarget").fill("Frontend Developer")
+    page.locator("#jobDescription").fill("Required: TypeScript, accessibility, automated testing, responsive design")
+    page.locator("#saveResume").click()
+    page.locator("#laserScan").click()
+    result = page.locator("#scanResult").inner_text()
+    assert "typescript" in result.lower()
+    assert "accessibility" in result.lower()
+    assert "not semantic AI" in result
     assert not page_errors, f"Browser JavaScript errors: {page_errors}"
 
 
@@ -137,17 +146,15 @@ def test_new_workspace_advanced_tools_and_mobile_navigation(browser_page):
     page.goto(f"{BASE_URL}/careerchoice.html")
 
     page.locator(".mobile-advanced summary").click()
-    mobile_nav = page.locator(".mobile-advanced [data-view='tracker']")
+    mobile_nav = page.locator(".mobile-advanced [data-view='portfolio']")
     assert mobile_nav.count() == 1
     mobile_nav.click()
-    assert page.locator("#v-tracker").is_visible()
-    assert page.locator(".advanced-tools").evaluate("(node) => node.open") is True
-
-    page.locator("#addManual").click()
-    page.locator("#manualRole").fill("Embedded Software Intern")
-    page.locator("#manualCompany").fill("Test Devices")
-    page.locator("#manualSave").click()
-    assert page.locator("#trackerList").get_by_text("Embedded Software Intern").is_visible()
+    assert page.locator("#v-portfolio").is_visible()
+    page.locator("#portfolioHeadline").fill("Embedded Systems Developer")
+    page.locator("#portfolioAbout").fill("I build small embedded projects.")
+    page.locator("#portfolioProjects").fill("Sensor node\n\nBuilt a temperature sensor prototype.")
+    page.locator("#savePortfolio").click()
+    assert page.locator("#portfolioPreview").get_by_text("Sensor node").is_visible()
 
     page.locator(".mobilebar [data-view='settings']").click()
     page.locator('[data-setting="safety"]').click()
