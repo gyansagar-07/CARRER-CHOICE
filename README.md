@@ -1,2 +1,63 @@
-# CARRER-CHOICE
-its about job searching platform where our bot searches and applies.
+# CareerChoice
+
+**Your next move, made clearer.** CareerChoice is an AI-assisted career discovery and application workspace designed to help candidates find relevant opportunities, prepare stronger applications, and remain in control of every submission.
+
+> The current repository contains the first interactive frontend foundation. Job listings and activity shown in the interface are sample data. No real job search, AI service, account system, file upload, notification delivery, payment, or employer submission is connected yet.
+
+## Current frontend
+
+The root `index.html` is a responsive, dependency-free frontend preview with:
+- Career dashboard and opportunity overview
+- Job discovery with keyword, opportunity-type, and work-mode filters
+- Application tracker with a review/approval interaction (demo state only)
+- Resume workspace placeholder and profile-readiness checklist
+- Career Journey separating aspirations from confirmed history
+- Guided career-coach preview
+- Alert preferences and privacy/settings screens
+- Mobile navigation and reduced-motion support
+
+## Run locally
+
+Open `index.html` in a modern browser. No build step is required for this preview.
+
+## Product principles
+
+1. **Candidate control:** never submit an application without explicit, per-application approval.
+2. **Truthful profiles:** AI may organize and tailor user-provided facts, but must not invent qualifications, employment, dates, or achievements.
+3. **Fresher-inclusive matching:** support internships, graduate trainee, fresher, entry-level, experienced, and career-switcher paths.
+4. **Explainable matching:** show matched skills, missing skills, eligibility, and why a role is recommended.
+5. **Privacy by design:** private resume storage, short-lived file links, least-privilege access, consent records, and auditable actions.
+6. **Authorized job data:** use permitted APIs, feeds, partnerships, and employer career pages; do not rely on unauthorized scraping or bypass access controls.
+
+## Planned architecture
+
+- **Frontend:** Next.js, React, TypeScript, Tailwind CSS, accessible component system; Three.js / React Three Fiber for optional 3D experiences.
+- **Backend:** Python FastAPI, versioned REST API, PostgreSQL, SQLAlchemy, Alembic.
+- **Identity:** Firebase Authentication; backend verifies ID tokens. Never store account passwords in the application database.
+- **AI services:** resume parsing, job analysis, explainable matching, application drafting, interview preparation, and career coaching.
+- **Background work:** Celery + Redis for scheduled discovery and notifications.
+- **Storage:** private object storage with short-lived signed URLs.
+- **Hosting:** static frontend hosting through GitHub Pages for the preview; backend and database hosted separately. GitHub Pages alone cannot run the AI/backend services.
+
+See [docs/PRODUCT-ROADMAP.md](docs/PRODUCT-ROADMAP.md) for the implementation sequence and safety requirements.
+
+## GitHub Pages
+
+A workflow is included at `.github/workflows/pages.yml`. In repository **Settings → Pages**, choose **GitHub Actions** as the build and deployment source. After that setting is enabled, pushes to `main` can publish the static preview. The workflow does not deploy a backend.
+
+## Status
+
+- [x] Initial interactive frontend committed
+- [x] GitHub Pages workflow added
+- [ ] Enable GitHub Pages source in repository settings
+- [ ] Connect authentication and profile persistence
+- [ ] Build backend API and database migrations
+- [ ] Add authorized job-source connectors
+- [ ] Implement resume parsing and explainable matching
+- [ ] Implement approval-bound application preparation/submission
+- [ ] Add notification consent and delivery integrations
+- [ ] Security, accessibility, and production QA
+
+## Important
+
+This is an evolving product. Do not treat the sample jobs, match percentages, application counts, or coach responses as real opportunities or real outcomes.
