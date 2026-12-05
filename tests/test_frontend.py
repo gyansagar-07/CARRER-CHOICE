@@ -131,4 +131,10 @@ def test_new_workspace_advanced_tools_and_mobile_navigation(browser_page):
     page.locator("#manualCompany").fill("Test Devices")
     page.locator("#manualSave").click()
     assert page.locator("#trackerList").get_by_text("Embedded Software Intern").is_visible()
+
+    page.locator(".mobilebar [data-view='settings']").click()
+    page.locator('[data-setting="safety"]').click()
+    assert page.locator("#settingsPanel").get_by_text("How it works & safety").is_visible()
+    page.locator('[data-setting="connectors"]').click()
+    assert page.locator("#settingsPanel").get_by_text("No connector is currently authorized or active.").is_visible()
     assert not page_errors, f"Browser JavaScript errors: {page_errors}"
