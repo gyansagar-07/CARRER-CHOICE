@@ -108,7 +108,8 @@ def test_new_workspace_advanced_tools_and_mobile_navigation(browser_page):
     page.set_viewport_size({"width": 390, "height": 844})
     page.goto(f"{BASE_URL}/careerchoice.html")
 
-    mobile_nav = page.locator(".mobilebar [data-view='tracker']")
+    page.locator(".mobile-advanced summary").click()
+    mobile_nav = page.locator(".mobile-advanced [data-view='tracker']")
     assert mobile_nav.count() == 1
     mobile_nav.click()
     assert page.locator("#v-tracker").is_visible()
