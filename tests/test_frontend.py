@@ -72,6 +72,22 @@ def test_legacy_workspace_can_add_and_persist_a_tracked_role(browser_page):
     assert not page_errors, f"Browser JavaScript errors: {page_errors}"
 
 
+def test_every_new_workspace_destination_opens(browser_page):
+    page, page_errors = browser_page
+    page.goto(f"{BASE_URL}/careerchoice.html")
+    destinations = [
+        "overview", "finder", "approval", "resume", "settings",
+        "explore", "test", "openings", "simulator", "plans", "tracker", "coach",
+    ]
+    for destination in destinations:
+        control = page.locator(f'[data-view="{destination}"]').first
+        if destination in {"explore", "test", "openings", "simulator", "plans", "tracker", "coach"}:
+            page.locator(".advanced-tools summary").click()
+        control.click()
+        assert page.locator(f"#v-{destination}").is_visible(), f"{destination} view did not open"
+    assert not page_errors, f"Browser JavaScript errors: {page_errors}"
+
+
 def test_new_workspace_search_and_approval_version_safety(browser_page):
     page, page_errors = browser_page
     page.goto(f"{BASE_URL}/careerchoice.html")
