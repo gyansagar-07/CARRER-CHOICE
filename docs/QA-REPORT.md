@@ -1,81 +1,90 @@
-# CareerChoice QA report
+# CareerChoice product review & QA report
 
 **Date:** 2026-12-05  
-**Tested source:** frontend commit `6605c148c4fcb6358de623a78e34776737a54e8e` with the automated test suite committed through `868e455ae22c9b70171c513838c144d25f38a0e8`.
+**Canonical frontend:** careerchoice.html  
+**Final tested code:** 67a7c7336c0eb6bd30c2f2652b629b6a10940088  
+**Automated tests:** 12 passed, 0 failed  
+**JavaScript syntax:** passed  
+**GitHub Pages deployment:** successful
 
-## Result
+- [Final quality-check run](https://github.com/gyansagar-07/CARRER-CHOICE/actions/runs/47509850144)
+- [Final deployment run](https://github.com/gyansagar-07/CARRER-CHOICE/actions/runs/47509850189)
+- [Open the live preview](https://gyansagar-07.github.io/CARRER-CHOICE/careerchoice.html)
 
-- **11 automated tests passed**
-- **0 test failures in the final run**
-- JavaScript syntax check passed
-- GitHub Pages deployment completed successfully
-- Browser coverage ran in Chromium against a local static server
+## Product structure implemented
 
-CI run: https://github.com/gyansagar-07/CARRER-CHOICE/actions/runs/47495409473  
-Pages deployment: https://github.com/gyansagar-07/CARRER-CHOICE/actions/runs/47495237718
+### Main navigation
+The duplicate top-level "Explore & Match" and "My Workspace" switches have been removed. The sidebar and mobile navigation now have four primary destinations:
 
-## Coverage
+1. **Home** — animated career graph, recent discoveries, and pending application decisions.
+2. **Discover jobs** — a dedicated search page with role, work-mode and match-threshold controls.
+3. **Applications** — version-specific approval/rejection workflow plus application progress and status counts.
+4. **Settings** — candidate details, contact information, education, profile URL, work eligibility, availability, expected compensation, application summary, email-alert preference, safety and connector status.
 
-### Browser workflows
-- Legacy workspace: add a personal opportunity, view it in Applications, reload, and confirm browser-local persistence.
-- New workspace: open every primary and advanced destination.
-- Job discovery: search sample roles and add a role to the workspace.
-- Approval safety: submission simulation starts locked; explicit approval unlocks the current draft; editing revokes approval; a later simulation receipt clearly states that no employer was contacted.
-- No-match behavior: an unrelated target role returns an empty-state message instead of unrelated sample listings.
-- Mobile: open Advanced tools, access the tracker, add an opportunity, and switch settings tabs.
+**Advanced tools** contains only:
+- **Resume builder** — paste a resume or load a local .txt file, enter a target role and job description, and see possible missing keywords.
+- **Optional portfolio** — build/edit a private portfolio draft or import a .txt file and preview it.
 
-### HTML contracts
-- Both frontend pages have unique IDs, language metadata, viewport metadata, and descriptions.
-- Navigation targets resolve to existing page sections.
+The root index.html now redirects to the canonical app. The previous workspace is retained as legacy.html.
 
-### API starter
-- Root service endpoint
-- Health endpoint
-- OpenAPI document endpoint
+## Automated coverage
 
-## Issues found and fixed during testing
+The final GitHub Actions run passed all 12 tests. Coverage includes:
 
-1. Workspace navigation used a single-element selector where a collection was required; page switching failed. Fixed and covered by destination smoke tests.
-2. Settings tabs had the same single-element/collection selector mistake; only the first tab was wired. Fixed and covered by browser tests.
-3. Advanced tools were not directly reachable from mobile navigation. Added an expandable mobile drawer.
-4. A resume search with no match fell back to showing every sample job. It now shows an empty state.
-5. Provider selection implied live sources even though connectors are offline. The selector is now disabled and labelled accordingly.
-6. The resume test did not parse resume text or compute a personalized score. The screen now explicitly discloses that limitation.
+- Root redirect to the canonical app and preservation of the legacy preview.
+- Initial Home state and removal of the duplicate top-level mode switch.
+- Discover opening its own page rather than reopening Home.
+- Primary and Advanced tools navigation on desktop and mobile.
+- Resume/job-description keyword comparison and truthful disclosure that it is not semantic AI.
+- Optional portfolio editing, local save and preview.
+- Candidate contact/application settings and email-alert opt-in saved locally.
+- Application approval gate, draft-version invalidation after edits and simulated submission receipt.
+- Application status changes, including rejection counts.
+- API starter endpoints and HTML/navigation contracts.
+- JavaScript syntax validation.
+
+During testing, browser automation exposed several real defects and they were fixed:
+- Navigation and settings handlers used single-element selectors where collections were required.
+- The default active view was the Discovery overview rather than Home.
+- Mobile users could not reach the advanced tools.
+- An invisible toast overlay intercepted taps on mobile even after its message faded; it now ignores pointer events.
+- Application status changes were handled on click rather than the select's change event.
+- Pipeline counts now include approved, applied and rejected states.
 
 ## Warnings
 
 The final test run passed with two dependency deprecation warnings:
 - An OpenTelemetry logging import used by the installed FastAPI dependency stack is deprecated.
-- Starlette warns that its TestClient integration with the installed `httpx` package is deprecated.
+- Starlette warns that its TestClient integration with the installed httpx package is deprecated.
 
-These did not fail the test run. The workflow also emits a Node.js `punycode` deprecation warning during action cleanup.
+These warnings did not fail the tests. GitHub Actions also emits a Node.js punycode deprecation warning during cleanup.
 
-## Not production-tested / not implemented
+## Honest current limitations
 
-The current GitHub Pages frontend remains a static preview. The following are not connected and therefore were not represented as passing end-to-end tests:
+This is still a **static frontend prototype**, not a live job-application service.
 
-- User registration, secure login, Google OAuth, and account recovery
-- Persistent PostgreSQL-backed user/profile/application data
-- Secure resume upload, malware scanning, parsing, and deletion
-- Live AI resume analysis, matching, coaching, and application drafting
-- Authorized job-provider APIs or feeds
-- Real employer application submission or submission receipts
-- Email, browser push, WhatsApp, and payment integrations
-- Cross-device synchronization and production security controls
-
-The FastAPI service currently exposes starter and health endpoints only. The PostgreSQL Compose service is a local development scaffold, not a connected production data layer.
+- Job results are sample roles. LinkedIn, Naukri, Wellfound and company career sources are displayed as planned integrations, not active connections.
+- The keyword-gap tool is a simple local text comparison. It is not AI resume analysis, semantic matching or an automatic resume rewrite.
+- Resume and portfolio imports currently read .txt files only. PDF/DOCX parsing requires the private upload/parser service.
+- Profile, portfolio and tracker data are stored in this browser's local storage. Email, phone and resume content should not be entered on a shared device.
+- The email-alert setting is a saved preference only; no email is sent.
+- Authentication/Google sign-in is not configured.
+- Application approval and rejection are local prototype states. No employer is contacted, no email is sent and no application is submitted.
+- The optional portfolio is private in this preview. It has no public URL or employer-sharing controls.
+- The FastAPI service exposes starter/health endpoints only; PostgreSQL, secure file storage, background jobs and production authentication are not connected.
 
 ## First-time-user review
 
-**What works well:** the five main destinations are easier to understand than a long sidebar; advanced tools are grouped separately; the mobile drawer makes those tools discoverable; and the approval/version gate communicates candidate control.
+**What is clearer now:** one homepage, one destination per main task, and only two advanced tools. Discovery no longer duplicates the homepage. Applications combines the review gate with a visible progress tracker. The home graph makes the career journey the central visual element.
 
-**What still feels incomplete:** the repository has two frontend entry points (`index.html` and `careerchoice.html`), so first-time visitors can land in the older workspace before opening the newer experience. There is no real sign-up/onboarding, no resume upload/analysis, and no live job feed. Several features are previews or local-only workflows.
+**What still needs work:** the graph currently uses an illustrative path until the user enters verified milestones; it is not yet generated from a full structured profile. Job discovery is not live, and application submission is not connected. The prototype should not be marketed as automated applying until the authorized source integrations, server-side consent and delivery workflow exist.
 
-## Recommended next implementation order
+## Recommended next build order
 
-1. Make one canonical entry point and a guided first-run profile setup.
-2. Add authentication and server-side profile persistence.
-3. Implement private resume upload, parsing, and user verification of extracted facts.
-4. Connect authorized job feeds and evidence-based matching with source, freshness, and eligibility explanations.
-5. Build the real application review/submission integration with version-bound consent and audit history.
-6. Add notification preferences and delivery only after the core data and account model are secure.
+1. Create the structured candidate profile and persist career milestones securely.
+2. Add secure account authentication and private profile/resume storage.
+3. Build PDF/DOCX parsing with candidate verification of extracted facts.
+4. Connect permitted job feeds/partner APIs and outbound employer job links; retain source, freshness, eligibility and match explanations.
+5. Build a real per-application approval queue with immutable version snapshots, audit logs and post-approval employer submission.
+6. Add email notifications only after consent, authentication and server-side delivery are implemented.
+7. Make the optional portfolio shareable through a user-controlled public/private link.
