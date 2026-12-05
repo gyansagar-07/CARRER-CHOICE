@@ -103,6 +103,17 @@ def test_new_workspace_search_and_approval_version_safety(browser_page):
     assert not page_errors, f"Browser JavaScript errors: {page_errors}"
 
 
+def test_unmatched_resume_search_does_not_show_unrelated_roles(browser_page):
+    page, page_errors = browser_page
+    page.goto(f"{BASE_URL}/careerchoice.html")
+    page.locator('[data-view="test"]').first.click()
+    page.locator("#targetRole").fill("Quantum Astronaut")
+    page.locator("#sampleSearch").click()
+    assert page.locator("#sampleResults").get_by_text("No sample roles match those filters.").is_visible()
+    assert page.locator("#finderSource").is_disabled()
+    assert not page_errors, f"Browser JavaScript errors: {page_errors}"
+
+
 def test_new_workspace_advanced_tools_and_mobile_navigation(browser_page):
     page, page_errors = browser_page
     page.set_viewport_size({"width": 390, "height": 844})
