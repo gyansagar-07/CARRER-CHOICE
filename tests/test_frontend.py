@@ -82,7 +82,8 @@ def test_every_new_workspace_destination_opens(browser_page):
     for destination in destinations:
         control = page.locator(f'[data-view="{destination}"]').first
         if destination in {"explore", "test", "openings", "simulator", "plans", "tracker", "coach"}:
-            page.locator(".advanced-tools summary").click()
+            if not page.locator(".advanced-tools").evaluate("(node) => node.open"):
+                page.locator(".advanced-tools summary").click()
         control.click()
         assert page.locator(f"#v-{destination}").is_visible(), f"{destination} view did not open"
     assert not page_errors, f"Browser JavaScript errors: {page_errors}"
