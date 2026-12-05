@@ -153,7 +153,7 @@ def test_new_workspace_advanced_tools_and_mobile_navigation(browser_page):
     page.locator('[data-setting="safety"]').click()
     page.wait_for_timeout(100)
     assert page.locator('[data-setting].active').get_attribute("data-setting") == "safety"
-    assert "How it works & safety" in page.locator("#settingsPanel").inner_text(), page.locator("#settingsPanel").inner_text()
+    assert "How CareerChoice works & safety" in page.locator("#settingsPanel").inner_text(), page.locator("#settingsPanel").inner_text()
     page.locator('[data-setting="connectors"]').click()
     page.wait_for_timeout(100)
     assert page.locator('[data-setting].active').get_attribute("data-setting") == "connectors"
