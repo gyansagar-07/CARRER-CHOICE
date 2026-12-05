@@ -178,3 +178,48 @@ def test_new_workspace_advanced_tools_and_mobile_navigation(browser_page):
     assert page.locator('[data-setting].active').get_attribute("data-setting") == "connectors"
     assert "No connector is currently authorized or active." in page.locator("#settingsPanel").inner_text()
     assert not page_errors, f"Browser JavaScript errors: {page_errors}"
+
+
+def test_career_journey_is_a_company_first_interactive_chart(browser_page):
+    page, page_errors = browser_page
+    page.goto(f"{BASE_URL}/careerchoice.html")
+
+    assert page.locator("#careerChart").is_visible()
+    assert page.locator("#careerAvatar").count() == 0
+    assert page.locator("#careerDetailCard").is_visible()
+
+    page.locator("#addStage").click()
+    page.locator("#cjCompany").fill("Northstar Labs")
+    page.locator("#cjRole").fill("Frontend Developer")
+    page.locator("#cjType").select_option(label="Full-time")
+    page.locator("#cjCurrent").select_option(label="Previous company")
+    page.locator("#cjStart").fill("2022-01")
+    page.locator("#cjEnd").fill("2023-06")
+    page.locator("#cjAchievements").fill("Built and maintained the customer dashboard.")
+    page.locator("#cjConfirm").check()
+    page.locator("#careerSaveChapter").click()
+
+    assert page.locator("#journeyCompany").inner_text() == "Northstar Labs"
+    assert page.locator("#journeyRole").inner_text() == "Frontend Developer"
+    assert page.locator("#careerDots .career-node").count() == 1
+
+    page.locator("#addStage").click()
+    page.locator("#cjCompany").fill("Bluepeak Technologies")
+    page.locator("#cjRole").fill("Senior UI Engineer")
+    page.locator("#cjType").select_option(label="Full-time")
+    page.locator("#cjCurrent").select_option(label="Currently employed here")
+    page.locator("#cjStart").fill("2024-02")
+    page.locator("#cjLocation").fill("Hyderabad")
+    page.locator("#cjConfirm").check()
+    page.locator("#careerSaveChapter").click()
+
+    assert page.locator("#careerDots .career-node").count() == 2
+    assert page.locator("#journeyCompany").inner_text() == "Bluepeak Technologies"
+    assert page.locator("#journeyRole").inner_text() == "Senior UI Engineer"
+    assert page.locator("#currentBadge").is_visible()
+
+    page.locator('#careerDots [data-index="0"]').click()
+    assert page.locator("#journeyCompany").inner_text() == "Northstar Labs"
+    assert page.locator("#journeyRole").inner_text() == "Frontend Developer"
+    assert page.locator('#careerDots [data-index="0"]').get_attribute("class").find("active") >= 0
+    assert not page_errors, f"Browser JavaScript errors: {page_errors}"
