@@ -6,6 +6,10 @@ on:
     paths:
       - 'index.html'
       - 'careerchoice.html'
+      - 'career-journey.js'
+      - 'career-journey.css'
+      - 'career-journey.js'
+      - 'career-journey.css'
       - 'app.js'
       - 'backend/**'
       - 'tests/**'
@@ -41,6 +45,8 @@ jobs:
           node-version: '22'
       - name: Check JavaScript syntax
         run: node --check app.js
+      - name: Check Career Journey JavaScript syntax
+        run: node --check career-journey.js
       - name: Install test dependencies
         run: |
           python -m pip install --upgrade pip
