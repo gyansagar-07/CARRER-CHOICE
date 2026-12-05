@@ -48,9 +48,18 @@ def browser_page(static_server):
         browser.close()
 
 
+def test_root_redirects_to_the_canonical_careerchoice_app(browser_page):
+    page, page_errors = browser_page
+    page.goto(f"{BASE_URL}/")
+    page.wait_for_url("**/careerchoice.html")
+    assert page.locator("#v-overview").is_visible()
+    assert page.locator("[data-mode]").count() == 0
+    assert not page_errors, f"Browser JavaScript errors: {page_errors}"
+
+
 def test_legacy_workspace_can_add_and_persist_a_tracked_role(browser_page):
     page, page_errors = browser_page
-    page.goto(f"{BASE_URL}/index.html")
+    page.goto(f"{BASE_URL}/legacy.html")
     assert "CareerChoice" in page.title()
 
     page.locator('#nav [data-page="discover"]').click()
