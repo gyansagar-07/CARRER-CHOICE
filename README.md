@@ -16,9 +16,28 @@ The root `index.html` is a responsive, dependency-free frontend. `app.js` adds a
 - Alert preferences and privacy/settings screens
 - Mobile navigation and reduced-motion support
 
+## Frontend entry points
+
+- `index.html` is the original responsive workspace preview.
+- `careerchoice.html` is the newer Explore & Match experience with five primary destinations and expandable advanced tools.
+- Both are static previews and currently keep demo/workspace data in browser local storage. The two experiences do not share a signed-in account or synchronized data yet.
+
 ## Run locally
 
-Open `index.html` in a modern browser. No build step is required for this preview.
+Open `index.html` or `careerchoice.html` in a modern browser. No frontend build step is required for this preview.
+
+## Automated tests
+
+The repository includes browser-level tests for both frontends, HTML/navigation contract checks, and FastAPI starter endpoint tests.
+
+```bash
+python -m pip install -r backend/requirements-dev.txt playwright
+python -m playwright install chromium
+PYTHONPATH=backend python -m pytest -q
+node --check app.js
+```
+
+GitHub Actions runs the same checks on relevant pushes and pull requests. Browser tests use a local static server and a clean Chromium context; they do not submit applications or contact employers.
 
 ## Product principles
 
