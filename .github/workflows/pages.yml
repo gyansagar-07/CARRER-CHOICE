@@ -4,7 +4,10 @@ on:
   push:
     branches: [main]
     paths:
-      - 'index.html'\n      - 'careerchoice.html'\n      - 'app.js'\n      - 'assets/**'
+      - 'index.html'
+      - 'careerchoice.html'
+      - 'app.js'
+      - 'assets/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
