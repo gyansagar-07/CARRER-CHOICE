@@ -6,7 +6,7 @@
 
 ## Current frontend
 
-The root `index.html` is a responsive, dependency-free frontend preview with:
+The root `index.html` is a responsive, dependency-free frontend. `app.js` adds a browser-local opportunity workspace. Current functionality includes:
 - Career dashboard and opportunity overview
 - Job discovery with keyword, opportunity-type, and work-mode filters
 - Application tracker with a review/approval interaction (demo state only)
@@ -48,9 +48,12 @@ A workflow is included at `.github/workflows/pages.yml`. In repository **Setting
 ## Status
 
 - [x] Initial interactive frontend committed
+- [x] Browser-local opportunity tracker, shortlist, status updates, and JSON export
+- [x] Remove unverified dashboard match/profile metrics
 - [x] FastAPI backend starter and PostgreSQL local compose scaffold added
 - [x] GitHub Pages workflow added
-- [ ] Enable GitHub Pages source in repository settings
+- [x] Enable GitHub Pages source in repository settings
+- [x] Publish static preview through GitHub Pages
 - [ ] Connect authentication and profile persistence
 - [ ] Build backend API and database migrations
 - [ ] Add authorized job-source connectors
@@ -58,6 +61,13 @@ A workflow is included at `.github/workflows/pages.yml`. In repository **Setting
 - [ ] Implement approval-bound application preparation/submission
 - [ ] Add notification consent and delivery integrations
 - [ ] Security, accessibility, and production QA
+
+## Current limitations
+
+- The local tracker stores data in the current browser only; clearing site data removes it. Export a JSON backup if needed.
+- Sample listings and sample application rows are illustrative, not live opportunities or real application activity.
+- Authentication, cross-device sync, private resume upload/parsing, live job connectors, real AI, notifications, and employer submission are not implemented.
+- No application is submitted by this preview. External job links are opened for the candidate to apply directly.
 
 ## Important
 
