@@ -18,9 +18,10 @@ The root `index.html` is a responsive, dependency-free frontend. `app.js` adds a
 
 ## Frontend entry points
 
-- `index.html` is the original responsive workspace preview.
-- `careerchoice.html` is the newer Explore & Match experience with five primary destinations and expandable advanced tools.
-- Both are static previews and currently keep demo/workspace data in browser local storage. The two experiences do not share a signed-in account or synchronized data yet.
+- `index.html` redirects to the single canonical experience in `careerchoice.html`.
+- `careerchoice.html` contains the simplified product navigation: Home, Discover jobs, Applications, Settings, plus Advanced tools for Resume Builder and the optional Portfolio.
+- `legacy.html` preserves the earlier workspace preview for reference.
+- The current experiences are static previews and store data in browser local storage. There is no signed-in account or cross-device synchronization yet.
 
 ## Run locally
 
