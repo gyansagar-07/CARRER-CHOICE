@@ -48,6 +48,7 @@ A workflow is included at `.github/workflows/pages.yml`. In repository **Setting
 ## Status
 
 - [x] Initial interactive frontend committed
+- [x] FastAPI backend starter and PostgreSQL local compose scaffold added
 - [x] GitHub Pages workflow added
 - [ ] Enable GitHub Pages source in repository settings
 - [ ] Connect authentication and profile persistence
