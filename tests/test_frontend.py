@@ -150,6 +150,14 @@ def test_new_workspace_advanced_tools_and_mobile_navigation(browser_page):
     page.locator("#savePortfolio").click()
     assert page.locator("#portfolioPreview").get_by_text("Sensor node").is_visible()
 
+    page.locator(".mobilebar [data-view='approval']").click()
+    page.locator("#addManual").click()
+    page.locator("#manualRole").fill("Embedded Firmware Intern")
+    page.locator("#manualCompany").fill("Signal Labs")
+    page.locator("#manualSave").click()
+    page.locator("#trackerList [data-status]").select_option(label="Rejected")
+    assert page.locator("#rejectedCount").inner_text() == "1"
+
     page.locator(".mobilebar [data-view='settings']").click()
     page.locator('[data-setting="profile"]').click()
     page.locator("#pEmail").fill("candidate@example.com")
