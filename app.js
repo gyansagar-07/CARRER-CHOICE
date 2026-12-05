@@ -77,7 +77,7 @@
     const save = event.target.closest("[data-save]");
     if (save) {
       const id = String(save.dataset.save);
-      const source = (window.jobs || []).find(job => String(job.id) === id);
+      const source = jobs.find(job => String(job.id) === id);
       if (source && !state.saved.some(item => item.id === id)) {
         state.saved.push({id, role: source.role, company: source.company});
         persist(); renderSaved(); showToast("Added to your local shortlist.");
