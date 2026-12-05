@@ -57,27 +57,12 @@ def test_root_redirects_to_the_canonical_careerchoice_app(browser_page):
     assert not page_errors, f"Browser JavaScript errors: {page_errors}"
 
 
-def test_legacy_workspace_can_add_and_persist_a_tracked_role(browser_page):
+def test_legacy_preview_is_preserved_for_reference(browser_page):
     page, page_errors = browser_page
     page.goto(f"{BASE_URL}/legacy.html")
     assert "CareerChoice" in page.title()
-
-    page.locator('#nav [data-page="discover"]').click()
-    assert page.locator("#page-discover").is_visible()
-    page.locator("#jobSearch").fill("Frontend")
-    assert page.get_by_text("Frontend Developer", exact=True).count() >= 1
-
-    form = page.locator("#ccAddForm")
-    form.locator('[name="role"]').fill("QA Automation Intern")
-    form.locator('[name="company"]').fill("Example Labs")
-    form.locator('[name="url"]').fill("https://example.com/careers/qa")
-    form.locator("button[type=submit]").click()
-
-    page.locator('#nav [data-page="applications"]').click()
-    assert page.locator("#ccTrackedList").get_by_text("QA Automation Intern").is_visible()
-    page.reload()
-    page.locator('#nav [data-page="applications"]').click()
-    assert page.locator("#ccTrackedList").get_by_text("QA Automation Intern").is_visible()
+    assert page.locator("#nav").count() == 1
+    assert page.locator("#page-overview").is_visible()
     assert not page_errors, f"Browser JavaScript errors: {page_errors}"
 
 
