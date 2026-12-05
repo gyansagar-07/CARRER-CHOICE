@@ -6,6 +6,8 @@ on:
     paths:
       - 'index.html'
       - 'careerchoice.html'
+      - 'career-journey.js'
+      - 'career-journey.css'
       - 'app.js'
       - 'assets/**'
       - '.github/workflows/pages.yml'
