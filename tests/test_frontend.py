@@ -223,3 +223,26 @@ def test_career_journey_is_a_company_first_interactive_chart(browser_page):
     assert page.locator("#journeyRole").inner_text() == "Frontend Developer"
     assert page.locator('#careerDots [data-index="0"]').get_attribute("class").find("active") >= 0
     assert not page_errors, f"Browser JavaScript errors: {page_errors}"
+
+
+
+def test_dashboard_update_notice_routes_to_about_update_centre(browser_page):
+    page, page_errors = browser_page
+    page.route("**/app-version.json*", lambda route: route.fulfill(
+        status=200,
+        content_type="application/json",
+        body='{"version":"1.0.2","updatedAt":"2026-12-08","releaseNotes":["A newer CareerChoice release is ready."]}',
+    ))
+    page.goto(f"{BASE_URL}/careerchoice.html")
+
+    notice = page.locator("#dashboardUpdateNotice")
+    assert notice.is_visible(), "Dashboard should announce a newer published version"
+    assert "1.0.2" in notice.inner_text()
+
+    page.locator("#dashboardOpenUpdate").click()
+    assert page.locator("#v-settings").is_visible()
+    assert page.locator('[data-setting="about"].active').count() == 1
+    assert "About CareerChoice" in page.locator("#settingsPanel").inner_text()
+    assert "1.0.2" in page.locator("#settingsPanel").inner_text()
+    assert page.locator("#updateNow").is_enabled()
+    assert not page_errors, f"Browser JavaScript errors: {page_errors}"
