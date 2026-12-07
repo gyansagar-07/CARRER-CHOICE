@@ -39,7 +39,7 @@ def static_server():
 def browser_page(static_server):
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
-        context = browser.new_context(viewport={"width": 1365, "height": 900})
+        context = browser.new_context(viewport={"width": 1365, "height": 900}, service_workers="block")
         page = context.new_page()
         page_errors: list[str] = []
         page.on("pageerror", lambda error: page_errors.append(str(error)))
