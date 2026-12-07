@@ -135,5 +135,8 @@ if('serviceWorker' in navigator){
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloadOnControllerChange){reloadOnControllerChange=false;location.reload()}});
  navigator.serviceWorker.register('./sw.js').then(async reg=>{registration=reg;if(reg.waiting&&navigator.serviceWorker.controller)showNotice();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)showNotice()})});await readLatest();showNotice()}).catch(()=>{});
 }else{readLatest().then(showNotice)}
+// Re-check quietly while the dashboard is open; only surface a notice when a newer release exists.
+setInterval(()=>{if(document.visibilityState==='visible')readLatest().then(showNotice)},15*60*1000);
+window.addEventListener('focus',()=>readLatest().then(showNotice));
 })();
 </script><script src="career-journey.js"></script></body></html>
