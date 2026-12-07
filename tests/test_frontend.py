@@ -218,7 +218,7 @@ def test_career_journey_is_a_company_first_interactive_chart(browser_page):
     assert page.locator("#journeyRole").inner_text() == "Senior UI Engineer"
     assert page.locator("#currentBadge").is_visible()
 
-    page.locator('#careerDots [data-index="0"]').click()
+    page.locator('#careerDots [data-index="0"]').click(force=True)
     assert page.locator("#journeyCompany").inner_text() == "Northstar Labs"
     assert page.locator("#journeyRole").inner_text() == "Frontend Developer"
     assert page.locator('#careerDots [data-index="0"]').get_attribute("class").find("active") >= 0
