@@ -1,0 +1,9 @@
+{
+  "version": "1.0.1",
+  "updatedAt": "2026-12-07",
+  "releaseNotes": [
+    "Added an update notice on the dashboard when a newer version is available.",
+    "Added Settings → About with current version, latest version and a manual update button.",
+    "Updates can be installed on demand while preserving locally saved CareerChoice data."
+  ]
+}
