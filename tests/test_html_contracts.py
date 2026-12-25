@@ -55,3 +55,14 @@ def test_legacy_workspace_navigation_targets_exist():
     parsed = parse("index.html")
     missing = [target for target in parsed.page_targets if f"page-{target}" not in parsed.ids]
     assert not missing, f"Navigation targets do not exist: {missing}"
+
+
+def test_careerchoice_opens_on_dashboard_first_with_five_primary_destinations():
+    parsed = parse("careerchoice.html")
+    source = (ROOT / "careerchoice.html").read_text(encoding="utf-8")
+    assert '<section class="view active" id="v-overview">' in source
+    for element in ("dashJourneyCount", "dashTrackedCount", "dashPendingCount", "dashAppliedCount", "dashboardActivity"):
+        assert element in parsed.ids, f"Dashboard is missing {element}"
+    for destination in ("home", "discover", "applications", "mycareer", "settings"):
+        assert f' data-primary="{destination}"' in source, f"Missing primary destination {destination}"
+    assert 'id="pauseJourney"' in source and 'id="resetJourney"' in source
