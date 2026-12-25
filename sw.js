@@ -1,10 +1,12 @@
-const CACHE_NAME = "careerchoice-shell-v1.0.1";
+const CACHE_NAME = "careerchoice-shell-v1.0.2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./careerchoice.html",
   "./career-journey.css",
   "./career-journey.js",
+  "./dashboard.css",
+  "./dashboard.js",
   "./app-version.json",
   "./manifest.webmanifest",
   "./careerchoice-icon.svg"
