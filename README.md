@@ -6,6 +6,8 @@
 
 ## Current frontend
 
+The dashboard-first command centre is the default screen after opening CareerChoice. It brings the verified Career Journey graph, current employment context, tracked opportunity counts, pending review, application progress, recent discoveries and recent activity into one home screen. The main navigation has five destinations: Home, Discovery, Applications, My Career, and Settings & Profile. The career graph supports selecting milestones and playing, pausing, resetting and changing playback speed. Dashboard metrics are derived from the candidate's locally entered data; empty states are shown instead of invented career history or outcomes.
+
 The root `index.html` is a responsive, dependency-free frontend. `app.js` adds a browser-local opportunity workspace. Current functionality includes:
 - Career dashboard and opportunity overview
 - Job discovery with keyword, opportunity-type, and work-mode filters
@@ -19,7 +21,7 @@ The root `index.html` is a responsive, dependency-free frontend. `app.js` adds a
 ## Frontend entry points
 
 - `index.html` redirects to the single canonical experience in `careerchoice.html`.
-- `careerchoice.html` contains the simplified product navigation: Home, Discover jobs, Applications, Settings, plus Advanced tools for Resume Builder and the optional Portfolio.
+- `careerchoice.html` contains the dashboard-first experience and five primary destinations: Home, Discover jobs, Applications, My Career, and Settings & Profile. Resume Studio, Portfolio Builder and Career Advisor are grouped under My Career.
 - `legacy.html` preserves the earlier workspace preview for reference.
 - The current experiences are static previews and store data in browser local storage. There is no signed-in account or cross-device synchronization yet.
 
@@ -69,6 +71,9 @@ A workflow is included at `.github/workflows/pages.yml`. In repository **Setting
 
 - [x] Initial interactive frontend committed
 - [x] Browser-local opportunity tracker, shortlist, status updates, and JSON export
+- [x] Dashboard-first Career Command Center with data-derived career, opportunity and application summaries
+- [x] Five primary destinations and grouped My Career tools
+- [x] Career Journey playback controls and optional compensation details
 - [x] Remove unverified dashboard match/profile metrics
 - [x] FastAPI backend starter and PostgreSQL local compose scaffold added
 - [x] GitHub Pages workflow added
