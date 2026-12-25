@@ -10,6 +10,8 @@ on:
       - 'career-journey.css'
       - 'dashboard.css'
       - 'dashboard.js'
+      - 'discovery.js'
+      - 'discovery.css'
       - 'sw.js'
       - 'app-version.json'
       - 'manifest.webmanifest'
@@ -55,6 +57,8 @@ jobs:
         run: node --check career-journey.js
       - name: Check dashboard JavaScript syntax
         run: node --check dashboard.js
+      - name: Check Discovery JavaScript syntax
+        run: node --check discovery.js
       - name: Check service worker JavaScript syntax
         run: node --check sw.js
       - name: Install test dependencies

@@ -2,7 +2,7 @@
 
 **Your next move, made clearer.** CareerChoice is an AI-assisted career discovery and application workspace designed to help candidates find relevant opportunities, prepare stronger applications, and remain in control of every submission.
 
-> The current repository contains the first interactive frontend foundation. Job listings and activity shown in the interface are sample data. No real job search, AI service, account system, file upload, notification delivery, payment, or employer submission is connected yet.
+> The current repository contains a dashboard-first interactive frontend. Discovery can extract text from PDF, DOCX and TXT resumes locally in the browser and lets users review extracted details and save job preferences. Resume text stays in browser local storage in this preview. Live job search, server-side AI, account sync, notification delivery and employer submission are not connected.
 
 ## Current frontend
 
@@ -10,9 +10,9 @@ The dashboard-first command centre is the default screen after opening CareerCho
 
 The root `index.html` is a responsive, dependency-free frontend. `app.js` adds a browser-local opportunity workspace. Current functionality includes:
 - Career dashboard and opportunity overview
-- Job discovery with keyword, opportunity-type, and work-mode filters
+- Resume-first Discovery with local PDF/DOCX/TXT text extraction, editable candidate review, skill detection, role suggestions and saved search preferences\n- Illustrative job catalogue clearly labelled as sample data; no live job-source connectors are active
 - Application tracker with a review/approval interaction (demo state only)
-- Resume workspace placeholder and profile-readiness checklist
+- Resume Studio with local text comparison and import support
 - Career Journey separating aspirations from confirmed history
 - Guided career-coach preview
 - Alert preferences and privacy/settings screens
@@ -82,14 +82,14 @@ A workflow is included at `.github/workflows/pages.yml`. In repository **Setting
 - [ ] Connect authentication and profile persistence
 - [ ] Build backend API and database migrations
 - [ ] Add authorized job-source connectors
-- [ ] Implement resume parsing and explainable matching
+- [x] Add local PDF/DOCX/TXT resume extraction and editable profile review in the preview\n- [ ] Implement authenticated server-side resume parsing and explainable live-job matching
 - [ ] Implement approval-bound application preparation/submission
 - [ ] Add notification consent and delivery integrations
 - [ ] Security, accessibility, and production QA
 
 ## Current limitations
 
-- The local tracker stores data in the current browser only; clearing site data removes it. Export a JSON backup if needed.
+- Resume text, profile review and job preferences are stored in the current browser only; clearing site data removes them. Do not use a shared device for private resume data. Export a JSON backup if needed.
 - Sample listings and sample application rows are illustrative, not live opportunities or real application activity.
 - Authentication, cross-device sync, private resume upload/parsing, live job connectors, real AI, notifications, and employer submission are not implemented.
 - No application is submitted by this preview. External job links are opened for the candidate to apply directly.
