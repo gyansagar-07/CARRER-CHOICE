@@ -121,7 +121,7 @@ async function installUpdate(){
  if(updateInProgress)return;updateInProgress=true;
  const status=document.getElementById('aboutUpdateStatus');if(status)status.textContent='Preparing the update… Please keep this tab open.';
  try{
-  readLatest().then(showNotice);\nif('serviceWorker' in navigator){
+  if('serviceWorker' in navigator){
    if(!registration)registration=await navigator.serviceWorker.register('./sw.js');
    await registration.update();
    if(registration.waiting){reloadOnControllerChange=true;registration.waiting.postMessage({type:'SKIP_WAITING'});if(status)status.textContent='Installing update…';return}
@@ -132,6 +132,7 @@ async function installUpdate(){
   else{if(status)status.textContent='You are already using the latest version.';updateInProgress=false}
  }catch(e){if(status)status.textContent='The update could not be installed. Check your connection and try again.';updateInProgress=false}
 }
+readLatest().then(showNotice);
 if('serviceWorker' in navigator){
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloadOnControllerChange){reloadOnControllerChange=false;location.reload()}});
  navigator.serviceWorker.register('./sw.js').then(async reg=>{registration=reg;if(reg.waiting&&navigator.serviceWorker.controller)showNotice();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)showNotice()})});await readLatest();showNotice()}).catch(()=>{});
