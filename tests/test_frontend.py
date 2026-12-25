@@ -231,18 +231,69 @@ def test_dashboard_update_notice_routes_to_about_update_centre(browser_page):
     page.route("**/app-version.json*", lambda route: route.fulfill(
         status=200,
         content_type="application/json",
-        body='{"version":"1.0.3","updatedAt":"2026-12-26","releaseNotes":["A newer CareerChoice release is ready."]}',
+        body='{"version":"1.1.1","updatedAt":"2026-12-26","releaseNotes":["A newer CareerChoice release is ready."]}',
     ))
     page.goto(f"{BASE_URL}/careerchoice.html")
 
     notice = page.locator("#dashboardUpdateNotice")
     assert notice.is_visible(), "Dashboard should announce a newer published version"
-    assert "1.0.3" in notice.inner_text()
+    assert "1.1.1" in notice.inner_text()
 
     page.locator("#dashboardOpenUpdate").click()
     assert page.locator("#v-settings").is_visible()
     assert page.locator('[data-setting="about"].active').count() == 1
     assert "About CareerChoice" in page.locator("#settingsPanel").inner_text()
-    assert "1.0.2" in page.locator("#settingsPanel").inner_text()
+    assert "1.1.0" in page.locator("#settingsPanel").inner_text()
     assert page.locator("#updateNow").is_enabled()
+    assert not page_errors, f"Browser JavaScript errors: {page_errors}"
+
+
+def test_discovery_resume_first_import_review_and_preferences(browser_page):
+    page, page_errors = browser_page
+    page.goto(f"{BASE_URL}/careerchoice.html")
+    page.locator('.side [data-view="finder"]').click()
+    assert page.locator("#discoveryResumeFile").get_attribute("accept").find(".pdf") >= 0
+    assert page.locator("#discoveryResumeFile").get_attribute("accept").find(".docx") >= 0
+
+    resume = b"""GYANASAGAR K
+Email: gyan@example.com
+Phone: +91 9876543210
+
+EDUCATION
+B.Tech Electronics and Communication Engineering
+
+SKILLS
+Python, JavaScript, React, SQL, Git
+
+PROJECTS
+Built a small React dashboard and a Python data analysis project.
+"""
+    page.locator("#discoveryResumeFile").set_input_files({
+        "name": "candidate-resume.txt",
+        "mimeType": "text/plain",
+        "buffer": resume,
+    })
+    assert page.locator("#discoveryReview").is_visible()
+    assert page.locator("#dcName").input_value() == "GYANASAGAR K"
+    assert page.locator("#dcEmail").input_value() == "gyan@example.com"
+    assert page.locator(".dc-skill").count() >= 4
+
+    page.locator("#dcConfirmProfile").click()
+    page.locator("#prefRole").fill("Graduate Software Engineer")
+    page.locator("#prefLocation").fill("India")
+    page.locator("#prefMode").select_option(label="Remote")
+    page.locator("#prefExperience").select_option(label="Fresher")
+    page.locator("#prefType").select_option(label="Internship")
+    page.locator("#prefMinSalary").fill("300000")
+    page.locator("#prefMaxSalary").fill("800000")
+    page.locator("#prefThreshold").fill("80")
+    page.locator("#saveDiscoveryPreferences").click()
+
+    saved = page.evaluate("JSON.parse(localStorage.getItem('careerchoice.v3.local'))")
+    assert saved["profile"]["email"] == "gyan@example.com"
+    assert "Python" in saved["profile"]["skills"]
+    assert saved["preferences"]["role"] == "Graduate Software Engineer"
+    assert saved["preferences"]["threshold"] == 80
+    assert saved["resumeAnalysis"]["fileName"] == "candidate-resume.txt"
+    assert "not connected" in page.locator("#resumeImportStatus").inner_text().lower()
     assert not page_errors, f"Browser JavaScript errors: {page_errors}"
