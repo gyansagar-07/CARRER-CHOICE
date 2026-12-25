@@ -237,7 +237,7 @@ def test_dashboard_update_notice_routes_to_about_update_centre(browser_page):
 
     notice = page.locator("#dashboardUpdateNotice")
     assert notice.is_visible(), "Dashboard should announce a newer published version"
-    assert "1.0.2" in notice.inner_text()
+    assert "1.0.3" in notice.inner_text()
 
     page.locator("#dashboardOpenUpdate").click()
     assert page.locator("#v-settings").is_visible()
