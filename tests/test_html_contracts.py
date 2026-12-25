@@ -63,6 +63,6 @@ def test_careerchoice_opens_on_dashboard_first_with_five_primary_destinations():
     assert '<section class="view active" id="v-overview">' in source
     for element in ("dashJourneyCount", "dashTrackedCount", "dashPendingCount", "dashAppliedCount", "dashboardActivity"):
         assert element in parsed.ids, f"Dashboard is missing {element}"
-    for destination in ("overview", "finder", "approval", "mycareer", "settings"):
+    for destination in ("home", "discover", "applications", "mycareer", "settings"):
         assert f' data-primary="{destination}"' in source, f"Missing primary destination {destination}"
     assert 'id="pauseJourney"' in source and 'id="resetJourney"' in source
